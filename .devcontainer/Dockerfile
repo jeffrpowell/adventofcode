@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/devcontainers/java:1-25-bookworm
+FROM mcr.microsoft.com/devcontainers/java:25-trixie
 
 # Establish .m2 folder, set ownership, and copy settings.xml file to the container
 RUN mkdir -p /usr/local/.m2/repository 
