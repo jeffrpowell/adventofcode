@@ -77,4 +77,12 @@ public class Grid<T> extends HashMap<Point2D, T>{
         newGrid.inclusiveBoundingBox = this.inclusiveBoundingBox;
         return newGrid;
     }
+
+    public long getWidth() {
+        return Double.valueOf(inclusiveBoundingBox.max().getX() - inclusiveBoundingBox.min().getX()).longValue() + 1;
+    }
+    
+    public long getHeight() {
+        return Double.valueOf(inclusiveBoundingBox.max().getY() - inclusiveBoundingBox.min().getY()).longValue() + 1;
+    }
 }
