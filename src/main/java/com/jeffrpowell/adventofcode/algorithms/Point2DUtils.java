@@ -4,6 +4,7 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -324,5 +325,22 @@ public class Point2DUtils
         double xMid = (pt1.getX() + pt2.getX()) / 2;
         double yMid = (pt1.getY() + pt2.getY()) / 2;
         return new Point2D.Double(xMid, yMid);
+    }
+
+    public static Set<Point2D> ptsAtManhattenDistanceFromPt(Point2D anchor, Integer distance) {
+        long minX = Double.valueOf(anchor.getX()).longValue() - distance;
+        long minY = Double.valueOf(anchor.getY()).longValue() - distance;
+        long maxX = Double.valueOf(anchor.getX()).longValue() + distance;
+        long maxY = Double.valueOf(anchor.getY()).longValue() + distance;
+        Set<Point2D> targetPts = new HashSet<>();
+        for (long x = minX; x <= maxX; x++) {
+            for (long y = minY; y <= maxY; y++) {
+                Point2D pt = new Point2D.Double(x, y);
+                if (getManhattenDistance(anchor, pt) == distance) {
+                    targetPts.add(pt);
+                }
+            }
+        }
+        return targetPts;
     }
 }
