@@ -93,6 +93,8 @@ public class Rule {
     }
     
     private Point2D parsePoint2D(String s) {
+        s = s.replace("(", "");
+        s = s.replace(")", "");
         String[] coords = s.split(",");
         return new Point2D.Double(Double.parseDouble(coords[0]), Double.parseDouble(coords[1]));
     }
