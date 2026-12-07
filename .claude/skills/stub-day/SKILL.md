@@ -153,13 +153,19 @@ Run:
 
 It must compile, and both tests should be reported as skipped. Fix any compile errors (usually a mismatched generic type or a missing import). Optionally, sanity-check the parser in a scratch run against the sample. Don't leave extra files behind.
 
-## 7. Report
+## 7. Update Launcher
+
+Automatically switch `src/main/java/com/jeffrpowell/adventofcode/Launcher.java` to the day just stubbed; don't ask for confirmation.
+
+Read `Launcher.java`, update its year import to `com.jeffrpowell.adventofcode.aocYYYY.*` and set `Launcher.DAY` to `new DayN()`. Keep only one year's wildcard import to avoid ambiguous day class names (see AGENTS.md "Running a specific day"). Re-run the verification command after changing the launcher.
+
+## 8. Report
 
 Tell the user:
 - the files you created
 - which parser you chose and why, in one or two sentences
 - the example and expected part 1 answer used in the test
 - any suggestion for a new parser (from step 3)
-- the reminder to point `Launcher.DAY` at the new day when they're ready to run it (see AGENTS.md "Running a specific day")
+- that `Launcher.DAY` and its year import now point to the newly stubbed day
 
 Don't commit. The user commits each solution once it's done.
