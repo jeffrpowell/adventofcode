@@ -94,6 +94,7 @@ public class DayN extends SolutionYYYY<T> {
 ```
 
 - `part1` and `part2` stay stubs (`return null;`). Don't start solving the puzzle.
+- If the problem statement appears to involve two-dimensional grid coordinates (e.g. x/y positions, movement on a grid, or a map of cells), proactively add `import java.awt.geom.Point2D;` to `DayN.java`, even though the stubs don't use it yet.
 - For a `Rule` parser with capture groups, add a short Javadoc on `getInputParser()` that lists what each group index holds (see `aoc2026/Day7.java`).
 
 ## 5. Write the sample input and test
