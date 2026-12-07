@@ -18,6 +18,15 @@ All code lives under `src/main/java/com/jeffrpowell/adventofcode/`:
 - If a day's input file is missing, `Launcher` downloads it from adventofcode.com using the session cookie in `src/main/resources/sessionToken` (also gitignored) and caches it at that path. An HTTP 400 response usually means the token has expired.
 - Sample inputs for tests are stored at `src/test/resources/YYYY/dayN.K` and loaded with `TestDataLoader.getTestData(day, K)`.
 
+### Fetching puzzle statements
+
+For public puzzle pages (`https://adventofcode.com/YYYY/day/N`), use the context-mode tools when available:
+
+1. Call `mcp__plugin_context-mode_context-mode__ctx_index` with `url` set to the puzzle URL.
+2. Call `mcp__plugin_context-mode_context-mode__ctx_search` with `source` set to the URL returned by indexing and `queries: [""]` to read the indexed statement, or use targeted queries for the input format and sample.
+
+This successfully retrieves the statement and sample input without authentication. In a context-mode-enabled session, a hook may block direct `WebFetch` calls; use the index/search flow instead. Personal puzzle inputs still require the session cookie described above, and part 2 may not appear on an unauthenticated page.
+
 ## Running a specific day
 
 1. In `src/main/java/com/jeffrpowell/adventofcode/Launcher.java`, point the year import and the `DAY` field at the puzzle:
@@ -35,6 +44,8 @@ All code lives under `src/main/java/com/jeffrpowell/adventofcode/`:
 ## Adding a new day
 
 Create `aocYYYY/DayN.java` extending `SolutionYYYY<T>`. If it's a new year, first create the package and its `SolutionYYYY` base class (copy an existing one). Choose a parser from `InputParserFactory`. Optionally add `DayNTest` under `src/test/java/.../aocYYYY/` with sample input in `src/test/resources/YYYY/dayN.1`.
+
+The `/stub-day <year> <day>` skill (`.claude/skills/stub-day/SKILL.md`) automates this. It fetches the statement, picks a parser, stubs `part1`/`part2`, and adds a `@Disabled` test with the sample input.
 
 ## Tests
 
