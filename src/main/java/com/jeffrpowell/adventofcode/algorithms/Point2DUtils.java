@@ -165,6 +165,16 @@ public class Point2DUtils
                 }
             ));
     }
+
+    public static Map<Direction, Point2D> getAdjacentPointsFromSource(Point2D point, double topBoundary, double rightBoundary, double bottomBoundary, double leftBoundary, boolean inclusiveBoundary, boolean includeDiagonalNeighbors) {
+        return getPointsFromSource(point, topBoundary, rightBoundary, bottomBoundary, leftBoundary, inclusiveBoundary, includeDiagonalNeighbors)
+            .entrySet().stream()
+            .filter(e -> !e.getValue().isEmpty())
+            .collect(Collectors.toMap(
+                Map.Entry::getKey,
+                e -> e.getValue().get(0)
+            ));
+    }
     
     /**
      * This assumes a left-handed coordinate system, with positive-x going right and positive-y going down

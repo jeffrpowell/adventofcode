@@ -85,4 +85,35 @@ public class Grid<T> extends HashMap<Point2D, T>{
     public long getHeight() {
         return Double.valueOf(inclusiveBoundingBox.max().getY() - inclusiveBoundingBox.min().getY()).longValue() + 1;
     }
+
+    @Override
+    public T put(Point2D key, T value) {
+        if (!Point2DUtils.pointInsideBoundary(key, true, inclusiveBoundingBox)) {
+            inclusiveBoundingBox = Point2DUtils.getBoundingBox(super.keySet());
+        }
+        return super.put(key, value);
+    }
+
+    /** Prints cell values using {@link String#valueOf(Object)} and "." for missing cells. */
+    public void print() {
+        print(String::valueOf);
+    }
+
+    /** Prints cell values using {@link String#valueOf(Object)} and the given missing-cell marker. */
+    public void print(String emptyString) {
+        print(String::valueOf, emptyString);
+    }
+
+    /** Prints formatted cell values and "." for missing cells. */
+    public void print(Function<T, String> formatter) {
+        print(formatter, ".");
+    }
+
+    /** Prints formatted cell values through {@link Point2DUtils#printPoints(Map, String)}. */
+    public void print(Function<T, String> formatter, String emptyString) {
+        Point2DUtils.printPoints(entrySet().stream().collect(Collectors.toMap(
+            Map.Entry::getKey,
+            entry -> formatter.apply(entry.getValue())
+        )), emptyString);
+    }
 }

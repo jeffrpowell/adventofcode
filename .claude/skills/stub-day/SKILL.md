@@ -44,7 +44,8 @@ Scan the `inputparser` package so you see its current contents, not a remembered
 - `inputparser/section/` (`Section`, `SectionSplitStrategyFactory`): input split into blocks (blank lines, fixed line counts, tokens, regex headers)
 
 Pick the parser that removes the most ad-hoc parsing from `part1`/`part2`. Rough guide:
-- A grid of characters, or free-form text: `getStringParser()`. Grids are converted later with the `algorithms` helpers.
+- A grid of characters: `getTokenSVParser("")`, with `T` set to `List<String>`. This produces `List<List<String>>` input ready for `Grid`; see `aoc2026/Day3.java`.
+- Free-form text: `getStringParser()`.
 - One number per line: `getIntegerParser()` / `getLongParser()`.
 - Delimited values per line: `getIntegerTokenSVParser(delim)`, `getLongTokenSVParser(delim)`, `getTokenSVParser(delim)`, or the CSV variants.
 - Structured sentences, or several line shapes: `getRuleParser("\n", pattern)`, or the `Map<String, Pattern>` overload for multiple shapes.
@@ -94,6 +95,7 @@ public class DayN extends SolutionYYYY<T> {
 ```
 
 - `part1` and `part2` stay stubs (`return null;`). Don't start solving the puzzle.
+- For character-grid input parsed with `getTokenSVParser("")`, import `com.jeffrpowell.adventofcode.algorithms.Grid` and initialize `Grid<String> grid = new Grid<>(input);` in `part1` before `return null;`. Both parts take `List<List<String>> input`. If a tile conversion is already clear from the statement, the mapping constructor shown in `aoc2026/Day3.java` is available; otherwise preserve the string tiles.
 - If the problem statement appears to involve two-dimensional grid coordinates (e.g. x/y positions, movement on a grid, or a map of cells), proactively add `import java.awt.geom.Point2D;` to `DayN.java`, even though the stubs don't use it yet.
 - For a `Rule` parser with capture groups, add a short Javadoc on `getInputParser()` that lists what each group index holds (see `aoc2026/Day7.java`).
 
